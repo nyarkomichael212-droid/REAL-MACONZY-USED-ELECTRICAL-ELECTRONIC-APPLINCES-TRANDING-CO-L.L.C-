@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Maconzy Laptops Dubai - </title>
+<style>
+body{margin:0;font-family:Arial;background:#f4f4f6;padding-bottom:80px}
+.top{background:#fb7701;color:#fff;padding:12px;text-align:center;position:sticky;top:0;z-index:99}
+.top input{width:92%;padding:11px;border:0;border-radius:20px;margin-top:8px}
+.banner{background:linear-gradient(90deg,#fb7701,#ff3b30);color:#fff;padding:14px;text-align:center}
+.banner b{font-size:20px}
+.cats{display:flex;gap:8px;overflow:auto;padding:10px;background:#fff}
+.cats div{min-width:70px;text-align:center;font-size:11px}
+.cats span{font-size:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr 1fr 1fr}}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08);cursor:pointer}
+.card img{width:100%;height:150px;object-fit:cover}
+.card .in{padding:9px;text-align:left}
+.old{color:#999;font-size:11px;text-decoration:line-through}
+.new{color:#e60000;font-size:17px;font-weight:bold}
+.badge{background:#fb7701;color:#fff;font-size:10px;padding:2px 6px;border-radius:10px;font-weight:bold}
+.btn{width:100%;background:#fb7701;color:#fff;border:0;padding:10px;border-radius:20px;font-weight:bold;margin-top:6px;cursor:pointer}
+.btn2{width:100%;background:#e60000;color:#fff;border:0;padding:10px;border-radius:20px;font-weight:bold;margin-top:5px;cursor:pointer}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #eee;font-size:12px;text-align:center}
+.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:999;padding:15px;overflow:auto}
+.modal>div{background:#fff;border-radius:15px;padding:16px;max-width:420px;margin:20px auto}
+input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:6px 0;box-sizing:border-box}
+</style>
+</head>
+<body>
+
+<div class="top">
+<b>MACONZY 🔥 STORE - Dubai</b><br><span style="font-size:11px">USED LAPTOPS • WARRANTY • FREE DELIVERY</span>
+<input placeholder="🔍 Search laptops, batteries, SSD..." oninput="searchP(this.value)">
+<div style="margin-top:8px"><a href="https://wa.me/971528708746" style="background:#25D366;color:#fff;padding:7px 14px;border-radius:15px;text-decoration:none;font-weight:bold">💬 WhatsApp</a> <a href="tel:+971504203736" style="background:#000;color:#fff;padding:7px 14px;border-radius:15px;text-decoration:none;font-weight:bold">📞 Call</a> <span onclick="showCart()" style="background:#fff;color:#000;padding:7px 14px;border-radius:15px;font-weight:bold;cursor:pointer">🛒 Cart (<span id="c1">0</span>)</span></div>
+</div>
+
+<div class="banner"><b>🔥 Best Price Used Laptops in Dubai</b><br><span style="font-size:12px">Tested • Warranty • Free Delivery | Up to 65% OFF + Tabby / Tamara</span><br><span style="background:#fff;color:#e60000;padding:5px 12px;border-radius:15px;font-size:12px;font-weight:bold;display:inline-block;margin-top:6px">Shop Now - Limited Stock</span></div>
+
+<div class="cats">
+<div onclick="filterP('all')"><span>🏠</span><br>All</div>
+<div onclick="filterP('laptop')"><span>💻</span><br>Laptops</div>
+<div onclick="filterP('gaming')"><span>🎮</span><br>Gaming</div>
+<div onclick="filterP('chrome')"><span>📚</span><br>Chromebook</div>
+<div onclick="filterP('parts')"><span>🔋</span><br>Battery/SSD</div>
+<div onclick="filterP('acc')"><span>⌨️</span><br>Accessories</div>
+</div>
+
+<div style="padding:0 10px;display:flex;gap:6px"><button onclick="sortP()" style="flex:1;padding:8px;border-radius:15px;border:1px solid #ddd;background:#fff">↕ Sort Low to High</button><button onclick="filterP('all')" style="flex:1;padding:8px;border-radius:15px;border:1px solid #ddd;background:#fff">Filter: All</button></div>
+
+<div class="grid" id="grid"></div>
+
+<div style="background:#fff;margin:10px;border-radius:15px;overflow:hidden">
+<iframe src="https://maps.google.com/maps?q=Naseem%20Al%20Madina%20Dip2%20Dubai%20UAE&t=&z=16&ie=UTF8&iwloc=&output=embed" style="width:100%;height:250px;border:0"></iframe>
+<div style="padding:14px"><h3 style="margin:0">📍 Our Location - Dubai</h3><p>Naseem Al Madina, Dip2, Dubai UAE<br>📞 +971 52 870 8746 • 💬 WhatsApp Available</p></div>
+</div>
+
+<!-- CART / CASH OUT -->
+<div id="cartBox" class="modal"><div>
+<h3>🛒 Cart (<span id="c2">0</span>)</h3><div id="cartItems">Cart empty.</div>
+<p>Total: <b style="color:#e60000">AED <span id="tot">0</span></b> | FREE shipping ✅</p>
+<button class="btn2" onclick="openCashOut()">💰 CASH OUT - Card / Tabby / Tamara / COD</button>
+<button class="btn" onclick="checkoutWA()">Checkout on WhatsApp ✅</button>
+<button onclick="clearCart()" style="width:100%;padding:10px;border-radius:15px;border:0;margin-top:6px">Clear Cart</button>
+<button onclick="closeAll()" style="width:100%;padding:10px;border-radius:15px;border:0;margin-top:6px;background:#eee">Close</button>
+</div></div>
+
+<!-- CASH OUT -->
+<div id="cashBox" class="modal"><div>
+<h3>💰 Cash Out</h3><p>Total: <b>AED <span id="cashTotal">0</span></b></p>
+<label style="display:block;padding:10px;border:1px solid #eee;border-radius:12px"><input type="radio" name="pay" value="Card" checked> 💳 <b>Payment Card</b><br><span style="font-size:12px" id="cardInfo">No card - Add below</span><br><button onclick="openCard();closeCash()" style="margin-top:5px;background:#fb7701;color:#fff;border:0;padding:7px 12px;border-radius:12px">+ Add Card</button></label>
+<label style="display:block;padding:10px;border:1px solid #eee;border-radius:12px;margin-top:6px;background:#f0fff4"><input type="radio" name="pay" value="Tabby"> 🟢 <b>tabby - Split into 4</b><br><span style="font-size:12px">Pay <b id="tabbyAmt">0</b> today + 3 payments</span></label>
+<label style="display:block;padding:10px;border:1px solid #eee;border-radius:12px;margin-top:6px;background:#fff0f5"><input type="radio" name="pay" value="Tamara"> 🩷 <b>tamara - Split into 4</b><br><span style="font-size:12px">Pay <b id="tamaraAmt">0</b> today + 3 payments</span></label>
+<label style="display:block;padding:10px;border:1px solid #eee;border-radius:12px;margin-top:6px"><input type="radio" name="pay" value="Cash on Delivery"> 💵 <b>Cash on Delivery</b><br><span style="font-size:12px">Pay cash when package arrive</span></label>
+<button class="btn2" onclick="doPay()">✅ PAY NOW</button>
+<button onclick="closeCash()" style="width:100%;padding:10px;border-radius:15px;border:0;margin-top:6px;background:#eee">Cancel</button>
+</div></div>
+
+<!-- ADD CARD -->
+<div id="cardBox" class="modal"><div>
+<h3>💳 Add a new card</h3>
+<input id="cardNum" placeholder="Card Number 4242 4242 4242 4242" maxlength="19">
+<input id="cardName" placeholder="Name on Card">
+<div style="display:flex;gap:8px"><input id="cardExp" placeholder="MM/YY"><input id="cardCvv" placeholder="CVV" type="password"></div>
+<p id="cardErr" style="color:red;font-size:12px"></p>
+<button class="btn" onclick="saveCard()">Save Card ✅</button>
+<button onclick="closeAll()" style="width:100%;padding:10px;border-radius:15px;border:0;margin-top:6px;background:#eee">Cancel</button>
+</div></div>
+
+<div class="bottom"><div onclick="window.scrollTo(0,0)">🏠<br>Home</div><div onclick="showCart()">🛒<br>Cart (<span id="c3">0</span>)</div><div onclick="openCashOut()">💰<br>Cash Out</div><div onclick="window.open('https://wa.me/971528708746')">💬<br>WhatsApp</div><div onclick="alert('Arslan - Dip2 Dubai\n+971528708746')">👤<br>You</div></div>
+
+<script>
+let products=[
+{name:'kettle',spec:'1.5L | 2200W | Stainless Steel',price:80,old:149,cat:'acc',img:'kettle.jpg',rate:'4.6',sold:'10k+'},  
+{name:'Dell Chromebook 3100 2 in 1',spec:'N4000 | 4GB | 32GB',price:150,old:299,cat:'chrome',img:'dellchromebook2in1.jpg',rate:'4.5',sold:'12k+'},  
+{name:'Olsenmark 3 in 1 Blender',spec:'500W | 1.5L | 3 Speeds',price:120,old:199,cat:'acc',img:'blender.jpg',rate:'4.7',sold:'8k+'},  
+{name:'Apple MacBook Air 2020',spec:'Core i3 | 8GB | 256GB SSD',price:1100,old:1599,cat:'laptop',img:'macbookair.jpg',rate:'4.9',sold:'15k+'},  
+{name:'Apple MacBook Pro 2020',spec:'Core i5 | 8GB | 256GB SSD',price:1300,old:1999,cat:'laptop',img:'macbookpro.jpg',rate:'4.8',sold:'10k+'},
+{name:'Lenovo ThinkPad X1 Carbon',spec:'Core i7 | 16GB | 512GB SSD',price:950,old:1100,cat:'laptop',img:'lenovo.jpg',rate:'4.9',sold:'5k+'},  
+{name:'MSI Gaming Laptop Dragon',spec:'Core i7 7th | 16GB | 1TB',price:1800,old:2999,cat:'gaming',img:'msi.jpg',rate:'4.8',sold:'10k+'},
+{name:'Dell Latitude 7400',spec:'Core i5 | 8GB | 256GB SSD',price:1200,old:1999,cat:'laptop',img:'dell.jpg',rate:'4.7',sold:'8k+'},
+{name:'HP EliteBook 830 G6',spec:'Core i7 | 16GB | 512GB SSD',price:1350,old:2199,cat:'laptop',img:'hp.jpg',rate:'4.9',sold:'12k+'},
+{name:'Asus VivoBook',spec:'Core i5 | 8GB | 512GB',price:1100,old:1799,cat:'laptop',img:'asus.jpg',rate:'4.6',sold:'6k+'},
+{name:'Acer Aspire',spec:'Core i3 | 8GB | 256GB',price:999,old:1599,cat:'laptop',img:'acer.jpg',rate:'4.5',sold:'5k+'},
+{name:'MacBook Air',spec:'M1 | 8GB | 256GB',price:799,old:1299,cat:'laptop',img:'macbook.jpg',rate:'4.9',sold:'15k+'},
+{name:'Dell 5410',spec:'Core i5 | 8GB | 256GB',price:950,old:1499,cat:'laptop',img:'dell -5410.jpg',rate:'4.7',sold:'7k+'},
+{name:'Alienware 17 R4',spec:'Core i7 7th | 16GB | 512GB',price:2100,old:3499,cat:'gaming',img:'alienware.jpg',rate:'4.8',sold:'3k+'},
+{name:'Unidad SSD Kingston 1TB',spec:'1TB SSD - Fast',price:450,old:699,cat:'parts',img:'ssd.jpg',rate:'4.9',sold:'20k+'},
+{name:'HP Laptop Battery HS04',spec:'807956-001 | 3 Hour',price:120,old:199,cat:'parts',img:'battery.jpg',rate:'4.6',sold:'9k+'},
+{name:'HP HT03XL Battery',spec:'For HP Pavilion',price:120,old:199,cat:'parts',img:'hpbattery.jpg',rate:'4.6',sold:'8k+'},
+{name:'Samsung 32GB DDR5 RAM',spec:'32GB (2x16GB) 5600MHz',price:120,old:220,cat:'parts',img:'romsamsung.jpeg',rate:'4.8',sold:'11k+'},
+{name:'Dell Chromebook 3180',spec:'N3060 | 4GB | 32GB',price:130,old:299,cat:'chrome',img:'dellchromebook.jpg',rate:'4.5',sold:'14k+'},
+{name:'HP 14" Chromebook',spec:'6GB | 32GB',price:200,old:399,cat:'chrome',img:'hpchrome.jpg',rate:'4.6',sold:'13k+'},
+{name:'Dell Wireless Keyboard',spec:'Original',price:100,old:179,cat:'acc',img:'dellwirelesskeyboard.jpg',rate:'4.7',sold:'18k+'},
+{name:'Dell Latitude 5490',spec:'Core i7 | 8GB | 256GB SSD',price:850,old:1000,cat:'laptop',img:'dell5490.jpg',rate:'4.1',sold:'8k+'},
+{name:'Flash Drive 64GB',spec:'USB 3.0',price:50,old:99,cat:'acc',img:'flashdrive.jpg',rate:'4.5',sold:'25k+'},
+{name:'Logitech Wireless Mouse',spec:'M185',price:70,old:129,cat:'acc',img:'logitechwirelessmouse.jpg',rate:'4.6',sold:'22k+'},
+];
+let cart=[], savedCards=[];
+function render(list){
+let h=''; list.forEach(p=>{
+let disc=Math.round((1-p.price/p.old)*100);
+h+='<div class="card"><div style="position:relative"><img src="'+p.img+'"><span style="position:absolute;top:6px;left:6px;background:#fb7701;color:#fff;font-size:10px;padding:2px 6px;border-radius:10px">-'+disc+'%</span><span style="position:absolute;top:6px;right:6px;background:#ff3b30;color:#fff;font-size:10px;padding:2px 6px;border-radius:10px">🔥 HOT</span></div><div class="in"><b style="font-size:13px">'+p.name+'</b><br><span style="font-size:11px;color:#666">'+p.spec+'</span><br><span style="font-size:12px">⭐ <b>'+p.rate+'</b> | <span style="color:#fb7701">'+p.sold+' sold</span></span><br><span class="new">AED '+p.price+'</span> <span class="old">AED '+p.old+'</span><br><span style="font-size:11px;color:#666">🟢 tabby 4 x AED '+(p.price/4).toFixed(0)+' | 🩷 tamara 4 x AED '+(p.price/4).toFixed(0)+'</span><br><span style="font-size:11px;color:green">🚚 FREE shipping • ✅ In stock</span><br><button class="btn" onclick="addCart(\''+p.name+'\','+p.price+')">🛒 Add to Cart</button><button class="btn2" onclick="buyNow(\''+p.name+'\','+p.price+')">Buy Now</button></div></div>';
+});
+document.getElementById('grid').innerHTML=h;
+}
+function filterP(c){ if(c==='all') render(products); else render(products.filter(p=>p.cat===c)); }
+function searchP(q){ render(products.filter(p=>p.name.toLowerCase().includes(q.toLowerCase()))); }
+function sortP(){ render([...products].sort((a,b)=>a.price-b.price)); }
+function addCart(n,p){ cart.push({name:n,price:p}); upd(); alert(n+' Added ✅ AED '+p); }
+function buyNow(n,p){ cart.push({name:n,price:p}); upd(); openCashOut(); }
+function upd(){ document.getElementById('c1').innerText=cart.length; document.getElementById('c2').innerText=cart.length; document.getElementById('c3').innerText=cart.length; let t=0,html=''; cart.forEach((it,i)=>{ t+=it.price; html+='<div style="padding:8px;border-bottom:1px solid #eee"><b>'+it.name+'</b><br>AED '+it.price+'<br><button onclick="removeOne('+i+')" style="width:100%;background:red;color:#fff;border:0;padding:8px;border-radius:12px;margin-top:5px">🗑️ Remove</button></div>'; }); if(cart.length===0) html='Cart empty.'; document.getElementById('cartItems').innerHTML=html; document.getElementById('tot').innerText=t; }
+function removeOne(i){ cart.splice(i,1); upd(); }
+function clearCart(){ cart=[]; upd(); }
+function showCart(){ document.getElementById('cartBox').style.display='block'; }
+function closeAll(){ document.querySelectorAll('.modal').forEach(m=>m.style.display='none'); }
+function openCashOut(){ if(cart.length===0){ alert('Cart empty! Add product first'); return; } let t=cart.reduce((a,i)=>a+i.price,0); document.getElementById('cashTotal').innerText=t; document.getElementById('tabbyAmt').innerText='AED '+(t/4).toFixed(2); document.getElementById('tamaraAmt').innerText='AED '+(t/4).toFixed(2); closeAll(); document.getElementById('cashBox').style.display='block'; }
+function closeCash(){ document.getElementById('cashBox').style.display='none'; }
+function doPay(){ let m=document.querySelector('input[name="pay"]:checked').value; let t=cart.reduce((a,i)=>a+i.price,0); if(m==='Card' && savedCards.length===0){ alert('Add Card first!'); openCard(); return; } alert(m+' ✅\nPaid AED '+t+'\nOrder Placed! Thank you Boss!'); cart=[]; upd(); closeAll(); }
+function openCard(){ closeAll(); document.getElementById('cardBox').style.display='block'; }
+function saveCard(){ let n=document.getElementById('cardNum').value.replace(/ /g,''); if(n.length<16){ document.getElementById('cardErr').innerText='Card must be 16 digits'; return; } savedCards.push({last4:n.slice(-4)}); document.getElementById('cardInfo').innerText='✅ Card •••• '+n.slice(-4)+' Ready'; alert('Card •••• '+n.slice(-4)+' Added ✅'); closeAll(); }
+function checkoutWA(){ let t=cart.map(i=>i.name+' - AED '+i.price).join('\n'); window.open('https://wa.me/971528708746?text='+encodeURIComponent('Hello Maconzy, I want:\n'+t)); }
+render(products); upd();
+</script>
+</body>
+</html>
